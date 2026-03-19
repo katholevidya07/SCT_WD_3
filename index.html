@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <title>Quiz Game</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<button class="mute-btn" id="mute-btn" aria-label="Toggle sound">🔊</button>
+<div class="toast" id="toast" role="alert"></div>
+<canvas id="confetti-canvas"></canvas>
+<div class="watermark">made by vidya kathole</div>
+
+<div id="app">
+
+  
+  <section id="welcome-screen" class="screen">
+
+   
+    <div class="wh">
+      <div class="app-icon">🧠</div>
+      <div class="wapp-name">Quiz Game</div>
+      <div class="wapp-tag">Test your knowledge!</div>
+      <div class="wcoin-row">🪙 <span id="wcoins">0</span> coins</div>
+    </div>
+
+    
+    <div class="wb">
+      <button class="btn btn-primary" id="btn-start">▶ START PLAYING</button>
+
+      <div>
+        <div class="slabel">🏆 Top Scores</div>
+        <div class="lb-list" id="lb-list"></div>
+      </div>
+    </div>
+
+  </section>
+
+
+  
+  <section id="mode-screen" class="screen">
+
+    <div class="ph">
+      <button class="back-btn" id="btn-back">←</button>
+      <div class="ph-title">Choose Mode</div>
+      <div class="ph-sub">Pick a topic &amp; difficulty</div>
+    </div>
+
+    <div class="sheet">
+
+      <div>
+        <div class="slabel">📚 Topic</div>
+        <div class="chips-row" id="topic-chips" style="margin-top:8px">
+          <button class="chip selected" data-v="All">All</button>
+          <button class="chip" data-v="Science">🔬 Science</button>
+          <button class="chip" data-v="Geography">🌍 Geography</button>
+          <button class="chip" data-v="History">📜 History</button>
+          <button class="chip" data-v="General">💡 General</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="slabel">⚡ Difficulty</div>
+        <div class="chips-row" id="diff-chips" style="margin-top:8px">
+          <button class="chip selected" data-v="Any">Any</button>
+          <button class="chip" data-v="easy">Easy (20s)</button>
+          <button class="chip" data-v="medium">Medium (15s)</button>
+          <button class="chip" data-v="hard">Hard (10s)</button>
+        </div>
+      </div>
+
+      <div class="info-pill">
+        <span>📋</span>
+        <span id="mode-info-text">Loading…</span>
+      </div>
+
+      <div class="how-box">
+        <strong>How coins work:</strong><br>
+        Earn <strong>10 × combo</strong> coins per correct answer.<br>
+        Spend on lifelines: 🔍 Hint = 2🪙 &nbsp;|&nbsp; ½½ 50:50 = 3🪙 &nbsp;|&nbsp; ⏭ Skip = 4🪙
+      </div>
+
+      <button class="btn btn-primary" id="btn-begin">▶ START ROUND (7 Questions)</button>
+
+    </div>
+  </section>
+
+
+  
+  <section id="game-screen" class="screen">
+
+   
+    <div class="gtop">
+      
+      <div class="g-row1">
+        <div class="g-char" id="g-char">😐</div>
+        <div class="g-mid">
+          <div class="g-lives" id="g-lives">❤️❤️❤️</div>
+          <div class="g-score" id="g-score">Score: 0</div>
+        </div>
+        <div class="g-right">
+          <div class="g-coins" id="g-coins">🪙 0</div>
+          <div class="g-combo" id="g-combo">1.0×</div>
+        </div>
+      </div>
+      
+      <div class="g-progress-row">
+        <div class="g-qcount" id="g-qcount">Q 1/7</div>
+        <div class="g-qtopic" id="g-qtopic">Science</div>
+      </div>
+      
+      <div class="timer-track">
+        <div class="timer-fill" id="timer-fill" style="width:100%"></div>
+      </div>
+    </div>
+
+    
+    <div class="gbody">
+      
+      <div class="q-card">
+        <div class="q-text" id="q-text">Loading…</div>
+      </div>
+      
+      <div class="opts" id="opts"></div>
+      
+      <div class="lls">
+        <button class="ll-btn" id="ll-hint" aria-label="Hint">
+          <span class="ll-icon">🔍</span>
+          <span class="ll-name">HINT</span>
+          <span class="ll-cost">2🪙</span>
+        </button>
+        <button class="ll-btn" id="ll-fifty" aria-label="50-50">
+          <span class="ll-icon">½½</span>
+          <span class="ll-name">50:50</span>
+          <span class="ll-cost">3🪙</span>
+        </button>
+        <button class="ll-btn" id="ll-skip" aria-label="Skip">
+          <span class="ll-icon">⏭</span>
+          <span class="ll-name">SKIP</span>
+          <span class="ll-cost">4🪙</span>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+
+  
+  <section id="roundend-screen" class="screen">
+
+    <div class="re-top">
+      <div class="re-char" id="re-char">😊</div>
+      <div class="re-sub"  id="re-sub">GREAT!</div>
+      <div class="re-title" id="re-title">YOU WIN!</div>
+    </div>
+
+    <div class="re-body">
+      <div class="stat-row"><span class="stat-label">✅ Correct answers</span><span class="stat-val" id="re-correct">0/7</span></div>
+      <div class="stat-row"><span class="stat-label">❤️ Lives remaining</span><span class="stat-val" id="re-lives">❤️❤️❤️</span></div>
+      <div class="stat-row"><span class="stat-label">⭐ Final score</span><span class="stat-val" id="re-score">0</span></div>
+      <div class="stat-row"><span class="stat-label">🪙 Coins earned</span><span class="stat-val" id="re-coins">+0</span></div>
+
+      <button class="btn btn-primary" id="btn-results">📋 SEE RESULTS</button>
+      <button class="btn btn-outline" id="btn-mainmenu">🏠 MAIN MENU</button>
+    </div>
+
+  </section>
+
+
+  
+  <section id="results-screen" class="screen">
+
+    <div class="res-top">
+      <div class="res-title">Results</div>
+      <div class="res-summary">
+        <div class="res-box"><div class="val" id="res-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="res-box"><div class="val" id="res-wrong">0</div><div class="lbl">Wrong</div></div>
+        <div class="res-box"><div class="val" id="res-score">0</div><div class="lbl">Score</div></div>
+      </div>
+    </div>
+
+    <div class="res-body">
+      <div id="res-list"></div>
+
+      <div class="save-card" id="save-card">
+        <label for="pname">💾 Save your score</label>
+        <input type="text" id="pname" class="input-field" placeholder="Enter your name…" maxlength="20"/>
+        <button class="btn btn-green" id="btn-savescore">SAVE TO LEADERBOARD</button>
+      </div>
+      <div id="save-msg" style="display:none;text-align:center;font-weight:700;color:#10B981;padding:10px">✅ Score saved!</div>
+
+      <button class="btn btn-primary" id="btn-playagain">🔄 PLAY AGAIN</button>
+      <button class="btn btn-outline"  id="btn-lboard">🏆 VIEW LEADERBOARD</button>
+    </div>
+
+  </section>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
